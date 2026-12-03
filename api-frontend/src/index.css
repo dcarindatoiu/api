@@ -1,0 +1,400 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+/* ==========================================================================
+   index.css — Reset + tokens del diseño "Listado de usuarios"
+   Mismos valores que los frames y componentes de Figma.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PALETA (escalas base)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Primario · Indigo */
+  --indigo-50: #eef2ff;
+  --indigo-100: #e0e7ff;
+  --indigo-200: #c7d2fe;
+  --indigo-300: #a5b4fc;
+  --indigo-400: #818cf8;
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5; /* primario */
+  --indigo-700: #4338ca; /* hover */
+  --indigo-800: #3730a3;
+  --indigo-900: #312e81;
+
+  /* Neutros · Slate */
+  --slate-0: #ffffff;
+  --slate-50: #f5f6f8;  /* fondo de pantalla */
+  --slate-100: #e9ecf1; /* fondo del toggle */
+  --slate-200: #e2e8f0; /* bordes y divisor */
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b; /* texto secundario */
+  --slate-600: #475569;
+  --slate-700: #334155; /* fondo de la imagen sin cargar */
+  --slate-800: #1e293b;
+  --slate-900: #0f172a; /* texto principal */
+  --black: #000000;
+
+  /* Error · Rose */
+  --rose-50: #fff1f2;
+  --rose-100: #ffe4e6;
+  --rose-500: #f43f5e;
+  --rose-600: #e11d48;
+  --rose-700: #be123c;
+
+  /* Éxito · Emerald */
+  --emerald-50: #ecfdf5;
+  --emerald-500: #10b981;
+  --emerald-700: #047857;
+
+  /* Aviso · Amber */
+  --amber-50: #fffbeb;
+  --amber-500: #f59e0b;
+  --amber-700: #b45309;
+
+  /* Acentos de las cards (claro → oscuro): imagen de respaldo y bloque de color */
+  --accent-amber-1: #f59e0b;   --accent-amber-2: #b45309;
+  --accent-pink-1: #ec4899;    --accent-pink-2: #9d174d;
+  --accent-emerald-1: #10b981; --accent-emerald-2: #065f46;
+  --accent-blue-1: #3b82f6;    --accent-blue-2: #1e3a8a;
+  --accent-violet-1: #8b5cf6;  --accent-violet-2: #4c1d95;
+  --accent-cyan-1: #06b6d4;    --accent-cyan-2: #155e75;
+  --accent-rose-1: #f43f5e;    --accent-rose-2: #881337;
+  --accent-lime-1: #84cc16;    --accent-lime-2: #3f6212;
+}
+
+/* --------------------------------------------------------------------------
+   2. TOKENS SEMÁNTICOS (los que usan los componentes)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Color */
+  --color-bg: var(--slate-50);
+  --color-surface: var(--slate-0);
+  --color-text: var(--slate-900);
+  --color-muted: var(--slate-500);
+  --color-border: var(--slate-200);
+  --color-on-primary: var(--slate-0);
+  --color-on-media: var(--slate-0);
+
+  --color-primary: var(--indigo-600);
+  --color-primary-hover: var(--indigo-700);
+  --color-primary-soft: var(--indigo-50);  /* fondo de la ilustración */
+  --color-primary-track: var(--indigo-100); /* pista del spinner y anillo de foco */
+
+  --color-danger: var(--rose-600);
+  --color-danger-soft: var(--rose-50);
+  --color-success: var(--emerald-500);
+  --color-warning: var(--amber-500);
+
+  --color-toggle-bg: var(--slate-100);
+  --color-media-fallback: var(--slate-700);
+  --color-chip-bg: rgb(0 0 0 / 0.35);
+  --color-media-muted: rgb(255 255 255 / 0.82); /* fecha sobre la imagen */
+
+  /* Degradado de la mitad inferior de la card */
+  --gradient-scrim: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0%,
+    rgb(0 0 0 / 0.55) 45%,
+    rgb(0 0 0 / 0.88) 100%
+  );
+  --gradient-scrim-hover: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0%,
+    rgb(0 0 0 / 0.55) 45%,
+    rgb(0 0 0 / 0.92) 100%
+  );
+  --color-block-opacity: 0.94; /* variante de color */
+
+  /* Tipografía */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --fs-display: 32px; /* título de la pantalla */
+  --fs-title: 22px;   /* título de estado vacío o error */
+  --fs-card: 19px;    /* nombre en la card */
+  --fs-lg: 16px;      /* "Cargando usuarios…" */
+  --fs-md: 15px;      /* subtítulo, texto de estado, botones */
+  --fs-sm: 14px;      /* toggle, pista de carga */
+  --fs-xs: 13px;      /* fecha de la card, "Ver perfil" */
+  --fs-2xs: 12px;     /* chip de edad */
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --tracking-tight: -0.02em;
+
+  /* Espaciado (base 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  /* Radios */
+  --radius-xs: 9px;     /* indicador del toggle */
+  --radius-sm: 12px;    /* botones y toggle */
+  --radius-md: 14px;    /* imagen dentro de la card */
+  --radius-lg: 20px;    /* card */
+  --radius-xl: 24px;    /* panel de estados */
+  --radius-full: 999px; /* chip, avatar, spinner */
+
+  /* Sombras (elevación) */
+  --shadow-1: 0 1px 3px rgb(15 23 42 / 0.12);                                  /* toggle */
+  --shadow-2: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 24px rgb(15 23 42 / 0.1); /* card y panel */
+  --shadow-3: 0 2px 4px rgb(15 23 42 / 0.08), 0 18px 36px rgb(15 23 42 / 0.16); /* card en hover */
+  --shadow-primary: 0 6px 16px rgb(79 70 229 / 0.28);
+  --shadow-primary-hover: 0 10px 24px rgb(79 70 229 / 0.36);
+  --shadow-secondary-hover: 0 4px 12px rgb(15 23 42 / 0.08);
+  --focus-ring: 0 0 0 3px var(--color-primary-track);
+  --blur-chip: blur(6px);
+
+  /* Layout de la pantalla */
+  --page-max-width: 1280px;
+  --page-padding: 64px;
+  --page-padding-top: 56px;
+  --header-gap: 32px; /* del título al divisor */
+  --section-gap: 40px; /* del divisor al contenido */
+
+  /* Grid de usuarios */
+  --grid-columns: 4;
+  --grid-gap: 24px;
+  --grid-min-col: 230px;
+
+  /* Card */
+  --card-width: 270px;
+  --card-height: 360px;
+  --card-ratio: 3 / 4;
+  --card-padding: 12px;
+  --card-text-padding: 16px;
+  --card-hover-lift: -4px;
+  --card-image-zoom: 1.06;
+  --card-chip-offset: 12px;
+
+  /* Botón */
+  --btn-height: 44px;
+  --btn-padding-x: 22px;
+  --btn-gap: 8px;
+  --icon-size: 20px;
+
+  /* Panel de estados */
+  --panel-min-height: 520px;
+  --illustration-size: 112px;
+  --illustration-icon: 48px;
+
+  /* Spinner */
+  --spinner-size: 62px;
+  --spinner-stroke: 6px;
+  --spinner-speed: 0.8s;
+
+  /* Toggle Degradado | Color */
+  --toggle-width: 232px;
+  --toggle-height: 40px;
+  --toggle-inset: 4px;
+
+  /* Movimiento (los mismos tiempos que el prototipo de Figma) */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;   /* hover de botón */
+  --dur-hover: 220ms;  /* hover de card */
+  --dur-base: 400ms;   /* cambio de estado */
+  --dur-slow: 600ms;   /* entrada del grid */
+  --stagger: 50ms;     /* retraso entre cards */
+  --loading-delay: 1600ms;
+
+  /* Capas */
+  --z-base: 0;
+  --z-media-content: 1;
+  --z-sticky: 10;
+  --z-overlay: 100;
+}
+
+/* Modo oscuro automático */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #0b1020;
+    --color-surface: #141a2e;
+    --color-text: #f1f5f9;
+    --color-muted: var(--slate-400);
+    --color-border: #232b45;
+    --color-primary: var(--indigo-500);
+    --color-primary-hover: var(--indigo-400);
+    --color-primary-soft: rgb(99 102 241 / 0.14);
+    --color-primary-track: rgb(99 102 241 / 0.25);
+    --color-danger-soft: rgb(225 29 72 / 0.14);
+    --color-toggle-bg: #1c233b;
+    --shadow-2: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 24px rgb(0 0 0 / 0.35);
+    --shadow-3: 0 2px 4px rgb(0 0 0 / 0.45), 0 18px 36px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* Móvil */
+@media (max-width: 640px) {
+  :root {
+    --page-padding: 20px;
+    --page-padding-top: 32px;
+    --grid-gap: 16px;
+    --grid-min-col: 160px;
+    --fs-display: 26px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. RESET
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  scroll-behavior: smooth; 
+  background-color: var(--color-bg);
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  isolation: isolate;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+  font-style: italic; /* el alt se distingue si la imagen falla */
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: var(--lh-tight);
+  text-wrap: balance;
+}
+
+p,
+li {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary-track);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-primary-track);
+  color: var(--color-text);
+}
+
+/* Utilidad: oculto a la vista pero accesible para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

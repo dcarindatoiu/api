@@ -1,0 +1,43 @@
+.spinner {
+  display: inline-block;
+  width: 62px;   /* --spinner-size */
+  height: 62px;
+}
+
+.spinner__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: spinner-rotate 0.9s linear infinite;
+}
+
+.spinner__track,
+.spinner__arc {
+  fill: none;
+  stroke-width: 6; /* --spinner-stroke */
+}
+
+.spinner__track {
+  stroke: #e0e7ff; /* --color-primary-track */
+}
+
+.spinner__arc {
+  stroke: #4f46e5; /* --color-primary */
+  stroke-linecap: butt;              /* puntas rectas, como en Figma */
+  stroke-dasharray: 48.4 175.9;      /* 27,5 % de 2·π·28 */
+  transform: rotate(-90deg);         /* el arco empieza arriba */
+  transform-origin: center;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner__svg {
+    animation: spinner-rotate 1.8s linear infinite !important;
+    animation-iteration-count: infinite !important;
+  }
+}

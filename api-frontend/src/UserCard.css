@@ -1,0 +1,147 @@
+/* Figma: card 270 × 360 · padding 12 · radio 20 · imagen radio 14 */
+.user-card {
+   aspect-ratio: 270 / 360;   /* la card completa, padding incluido */
+  display: flex;             /* para que la imagen rellene el alto */
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 24px rgb(15 23 42 / 0.1);
+
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 24px rgb(15 23 42 / 0.1);
+  cursor: pointer;
+  outline: none;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.user-card__media {
+  position: relative;
+  flex: 1;                   /* ocupa todo el interior de la card */
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--accent);
+  isolation: isolate;
+}
+
+.user-card:hover,
+.user-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgb(15 23 42 / 0.08), 0 18px 36px rgb(15 23 42 / 0.16);
+}
+
+.user-card:focus-visible {
+  outline: 3px solid #e0e7ff;
+  outline-offset: 2px;
+}
+
+.user-card__image,
+.user-card__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.user-card:hover .user-card__image {
+  transform: scale(1.06);
+}
+
+.user-card__fallback {
+  display: grid;
+  place-items: center;
+  padding-bottom: 30%;
+  font-size: 56px;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.85);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 55%, white), var(--accent));
+}
+
+/* Chip de edad */
+.user-card__chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff;
+  background: rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(6px);
+}
+
+/* Mitad inferior con el texto */
+.user-card__overlay {
+  position: absolute;
+  inset: 50% 0 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  color: #ffffff;
+}
+
+.user-card--gradient .user-card__overlay {
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0%,
+    rgb(0 0 0 / 0.55) 45%,
+    rgb(0 0 0 / 0.88) 100%
+  );
+}
+
+.user-card--solid .user-card__overlay {
+  inset: auto 0 0 0;
+  min-height: 38%;
+  background: color-mix(in srgb, var(--accent) 94%, transparent);
+}
+
+.user-card__name {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.user-card__meta {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.82);
+}
+
+/* "Ver perfil →": aparece en hover, como en el prototipo */
+.user-card__cta {
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  transition: max-height 220ms ease, margin-top 220ms ease, opacity 220ms ease;
+}
+
+.user-card:hover .user-card__cta,
+.user-card:focus-within .user-card__cta {
+  max-height: 20px;
+  margin-top: 8px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-card,
+  .user-card__image,
+  .user-card__cta {
+    transition: none;
+  }
+}
