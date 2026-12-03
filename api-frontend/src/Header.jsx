@@ -1,4 +1,4 @@
-import reload from "./assets/refresh.svg";
+import { LoadButton } from "user-components";
 
 export default function AppHeading({onClick, usuarios, estado}) {
   return (
@@ -13,9 +13,7 @@ export default function AppHeading({onClick, usuarios, estado}) {
         </div>
 
         {estado === "success" && (
-            <button onClick={onClick} className="btn btn--secondary">
-            <img src={reload} alt="" /> Recargar
-            </button>
+            <LoadButton onClick={onClick} variant="secondary">Recargar</LoadButton>
         )}
     </div>
 );

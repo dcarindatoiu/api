@@ -1,4 +1,5 @@
 
+import { LoadButton } from "user-components";
 import error from "./assets/alert.svg";
 import refresh from "./assets/refresh.svg";
 
@@ -14,10 +15,9 @@ export default function Failed({onClick}) {
             <span className="meta__text-desc">Revisa tu conexión e inténtalo de nuevo.</span>
         </div>
         
-        <button onClick={onClick} className="btn btn--primary">
-            <img src={refresh} alt="" />
+        <LoadButton onClick={onClick} icon={<img src={refresh} alt="" />}>
             Reintentar
-        </button>
+        </LoadButton>
     </div>
   );
 }

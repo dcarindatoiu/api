@@ -1,6 +1,8 @@
 import users from "./assets/users.svg";
 import users_icon from "./assets/users_white.svg";
 
+import { LoadButton } from "user-components";
+
 export default function Home({onClick}) {
   return (
     <div className="content__container">
@@ -15,9 +17,9 @@ export default function Home({onClick}) {
             </span>
         </div>
         
-        <button onClick={onClick} className="btn btn--primary">
-            <img src={users_icon} alt="" /> Cargar usuarios
-        </button>
+        <LoadButton onClick={onClick} icon={<img src={users_icon} alt="" />}>
+            Cargar usuarios
+        </LoadButton>
     </div>
   );
 }
