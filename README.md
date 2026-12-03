@@ -4,13 +4,13 @@ He creado una aplicación que muestra la lista de los 11 alumnos de mi clase. Lo
 
 | Inicial | Cargando | Final | Error |
 |:---:|:---:|:---:|:---:|
-| ![Pantalla inicial](Imagenes/initial.png) | ![Cargando usuarios](Imagenes/loading.png) | ![Lista de usuarios](Imagenes/list.png) | ![Error al cargar](Imagenes/failed.png) |
+| ![Pantalla inicial](https://github.com/dcarindatoiu/api/blob/main/imagenes/initial.png) | ![Cargando usuarios](https://github.com/dcarindatoiu/api/blob/main/imagenes/loading.png) | ![Lista de usuarios](https://github.com/dcarindatoiu/api/blob/main/imagenes/list.png) | ![Error al cargar](https://github.com/dcarindatoiu/api/blob/main/imagenes/failed.png) |
 
 ## Prototipo en Figma
 
 [Ver el prototipo en Figma](https://www.figma.com/design/CVM6CDFTf8GRJc2DagmOGO/Listados-de-Usuarios?node-id=2-2&t=ZSomFA4UL57cTmC9-1)
 
-![Prototipo en Figma](Imagenes/figma.png)
+![Prototipo en Figma](https://github.com/dcarindatoiu/api/blob/main/imagenes/figma.png)
 
 El prototipo tiene una pantalla, «Listado de usuarios», que cambia según el estado de la carga:
 
